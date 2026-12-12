@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Qwen — AI That Thinks With You</title>
+<meta name="description" content="Qwen is a large language model family by Alibaba Group — powerful reasoning, coding, and multilingual capabilities." />
+<style>
+  :root {
+    --bg: #0b0d17;
+    --bg-soft: #12152a;
+    --card: #171b34;
+    --text: #eef0ff;
+    --muted: #9aa1c4;
+    --accent: #7c6cff;
+    --accent-2: #4dd0e1;
+    --gradient: linear-gradient(135deg, #7c6cff 0%, #4dd0e1 100%);
+    --radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 6vw;
+    background: rgba(11, 13, 23, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .logo {
+    font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px;
+    background: var(--gradient);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color .2s; }
+  nav a:hover { color: var(--text); }
+  .btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: var(--gradient);
+    color: #fff; font-weight: 600; text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    border: none; cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(124,108,255,.35); }
+  .btn.small { padding: 9px 20px; font-size: 0.9rem; }
+  .btn.ghost { background: transparent; border: 1px solid rgba(255,255,255,.2); }
+
+  /* Hero */
+  header {
+    text-align: center;
+    padding: 90px 6vw 70px;
+    background:
+      radial-gradient(600px 300px at 20% 0%, rgba(124,108,255,.25), transparent),
+      radial-gradient(600px 300px at 80% 10%, rgba(77,208,225,.18), transparent);
+  }
+  .badge {
+    display: inline-block; font-size: .8rem; color: var(--accent-2);
+    border: 1px solid rgba(77,208,225,.4); border-radius: 999px;
+    padding: 6px 16px; margin-bottom: 22px; letter-spacing: .5px;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    font-weight: 800; letter-spacing: -1px; line-height: 1.15;
+    max-width: 850px; margin: 0 auto 18px;
+  }
+  h1 span {
+    background: var(--gradient);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 0 auto 34px; }
+  .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* Stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px; max-width: 900px; margin: 60px auto 0; padding: 0 6vw;
+  }
+  .stat { text-align: center; }
+  .stat b { display: block; font-size: 2rem; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat small { color: var(--muted); }
+
+  /* Sections */
+  section { padding: 80px 6vw; max-width: 1200px; margin: 0 auto; }
+  h2 { font-size: 2rem; text-align: center; margin-bottom: 10px; letter-spacing: -.5px; }
+  .lead { text-align: center; color: var(--muted); max-width: 600px; margin: 0 auto 50px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: transform .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-5px); border-color: rgba(124,108,255,.5); }
+  .icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--gradient); display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 18px;
+  }
+  .card h3 { margin-bottom: 8px; font-size: 1.15rem; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* Models table */
+  .models { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .model {
+    background: var(--bg-soft); border: 1px solid rgba(255,255,255,.07);
+    border-radius: var(--radius); padding: 24px; text-align: center;
+  }
+  .model .name { font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; color: var(--accent-2); }
+  .model p { color: var(--muted); font-size: .9rem; }
+
+  /* CTA */
+  .cta-band {
+    text-align: center;
+    background: var(--gradient);
+    border-radius: 24px;
+    padding: 60px 8vw;
+    margin: 40px 6vw;
+  }
+  .cta-band h2 { color: #fff; margin-bottom: 12px; }
+  .cta-band p { color: rgba(255,255,255,.85); margin-bottom: 28px; }
+  .cta-band .btn { background: #0b0d17; }
+
+  footer {
+    text-align: center; padding: 40px 6vw; color: var(--muted); font-size: .9rem;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  @media (max-width: 640px) { nav ul { display: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Qwen</div>
+  <ul>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#models">Models</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a class="btn small" href="https://chat.qwen.ai" target="_blank" rel="noopener">Try Qwen</a>
+</nav>
+
+<header>
+  <span class="badge">✦ Developed by Alibaba Group</span>
+  <h1>Meet <span>Qwen</span> — the AI that thinks, codes &amp; creates with you</h1>
+  <p class="sub">A powerful large language model family with advanced reasoning, ultra-long context understanding, multimodal vision, and fluent multilingual skills.</p>
+  <div class="cta-row">
+    <a class="btn" href="https://chat.qwen.ai" target="_blank" rel="noopener">Start Chatting Free</a>
+    <a class="btn ghost" href="#features">Explore Capabilities</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>29+</b><small>Languages supported</small></div>
+    <div class="stat"><b>128K</b><small>Context window</small></div>
+    <div class="stat"><b>#1</b><small>Top open-weights performance</small></div>
+    <div class="stat"><b>100M+</b><small>Model downloads</small></div>
+  </div>
+</header>
+
+<section id="features">
+  <h2>Capabilities that stand out</h2>
+  <p class="lead">From hardcore logic to everyday creativity, Qwen is built to be genuinely useful.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Advanced Reasoning</h3>
+      <p>Stronger math, science, and logical reasoning — breaking down complex problems step by step.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>Full-Stack Coding</h3>
+      <p>Generates, understands, and debugs code across languages; turns ideas into working front-end pages.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📚</div>
+      <h3>Ultra-Long Context</h3>
+      <p>Natively handles very long documents — analyzing hundreds of thousands of words with precise recall.</p>
+    </div>
+    <div class="card">
+      <div class="icon">👁️</div>
+      <h3>Multimodal Vision</h3>
+      <p>Sees and interprets charts, formulas, and images, going beyond recognition to deep analysis.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3>Truly Multilingual</h3>
+      <p>Fluent in over 29 languages, with particularly strong Chinese and English understanding.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🤝</div>
+      <h3>Human Alignment</h3>
+      <p>Smoother, more natural dialogue, instruction following, and role-play — helpful by design.</p>
+    </div>
+  </div>
+</section>
+
+<section id="models">
+  <h2>A model for every need</h2>
+  <p class="lead">Scalable sizes from lightweight edge models to frontier-class flagships — many available as open weights.</p>
+  <div class="models">
+    <div class="model">
+      <div class="name">Qwen Max</div>
+      <p>The flagship. Maximum capability for the hardest tasks.</p>
+    </div>
+    <div class="model">
+      <div class="name">Qwen Plus</div>
+      <p>Balanced quality, speed, and cost for daily workloads.</p>
+    </div>
+    <div class="model">
+      <div class="name">Qwen Turbo</div>
+      <p>Lightning-fast responses for latency-sensitive apps.</p>
+    </div>
+    <div class="model">
+      <div class="name">Qwen Open Source</div>
+      <p>Community-favorite open-weight models on Hugging Face &amp; ModelScope.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="cta-band">
+    <h2>Build with Qwen today</h2>
+    <p>Chat on the web, run the open models locally, or integrate via API — Qwen meets you where you work.</p>
+    <a class="btn" href="https://chat.qwen.ai" target="_blank" rel="noopener">Get Started →</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 · A demo landing page celebrating Qwen by Alibaba Group. Not an official page.
+</footer>
+
+</body>
+</html>
